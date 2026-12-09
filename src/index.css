@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-obsidian: #0a0a0a;
+  --color-obsidian-soft: #111111;
+  --color-obsidian-elevated: #161616;
+  --color-ord-yellow: #ffc400;
+  --color-ord-yellow-bright: #ffd84d;
+  --color-ord-yellow-deep: #e0a800;
+}
+
+:root {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #111111;
+  --bg-tertiary: #161616;
+  --accent-yellow: #ffc400;
+  --accent-yellow-hover: #ffd84d;
+  --accent-yellow-deep: #e0a800;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.65);
+  --text-muted: rgba(255, 255, 255, 0.45);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg-hover: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-yellow: rgba(255, 196, 0, 0.4);
+  --yellow-glow: 0 0 40px rgba(255, 196, 0, 0.25);
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: clip;
+  letter-spacing: 0.005em;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom yellow text selection */
+::selection {
+  background-color: #ffc400;
+  color: #0a0a0a;
+}
+
+/* Custom thin yellow scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 196, 0, 0.55);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffc400;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 196, 0, 0.55) #0a0a0a;
+}
+
+/* Focus states for accessibility */
+:focus-visible {
+  outline: 2px solid #ffc400;
+  outline-offset: 3px;
+}
+
+/* Glassmorphism surfaces */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-solid {
+  background: rgba(14, 14, 14, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+
+.yellow-glow {
+  box-shadow: 0 0 40px rgba(255, 196, 0, 0.25);
+}
+
+.yellow-glow-subtle {
+  box-shadow: 0 0 28px rgba(255, 196, 0, 0.16);
+}
+
+/* Subtle architectural topographic contour pattern */
+.topo-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.035' stroke-width='1'%3E%3Cpath d='M-50 120 C 80 70, 210 180, 340 120 C 460 65, 540 160, 650 110'/%3E%3Cpath d='M-50 175 C 95 125, 225 235, 360 170 C 480 115, 555 210, 650 165'/%3E%3Cpath d='M-50 230 C 110 180, 240 290, 380 225 C 500 170, 570 265, 650 220'/%3E%3Cpath d='M-50 320 C 120 270, 230 390, 370 330 C 495 275, 560 365, 650 320'/%3E%3Cpath d='M-50 390 C 100 340, 250 450, 390 385 C 510 330, 580 420, 650 380'/%3E%3Cpath d='M-50 470 C 130 415, 260 520, 410 460 C 520 415, 585 495, 650 465'/%3E%3Cpath d='M-50 545 C 145 495, 275 585, 425 535 C 535 495, 595 565, 650 535'/%3E%3Cpath d='M80 -20 C 120 90, 60 190, 140 310 C 210 415, 140 520, 190 620'/%3E%3Cpath d='M420 -20 C 460 110, 390 210, 470 340 C 530 440, 460 530, 510 620'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 600px 600px;
+}
+
+/* Faint film-grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Marquee animation */
+@keyframes ord-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: ord-marquee 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Floating ambient orb drift */
+@keyframes orb-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.06);
+  }
+}
+
+.animate-orb {
+  animation: orb-drift 18s ease-in-out infinite;
+}
+
+.animate-orb-slow {
+  animation: orb-drift 24s ease-in-out infinite reverse;
+}
+
+/* Hide default cursor only when custom cursor is mounted on fine-pointer desktops */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active [role="button"] {
+    cursor: none;
+  }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-orb,
+  .animate-orb-slow {
+    animation: none !important;
+  }
+}
